@@ -53,7 +53,7 @@ Geht der Schlüssel verloren, können installierte Apps keine Updates mehr bekom
 - Seit 2.0.0 ohne Google/Firebase: Konten, Anmeldung und Abgleich laufen über die eigene **MHD-API** (Repo `mhd-api`, FastAPI + PostgreSQL)
 - Ein Konto besitzt den Bestand; mehrere Personen melden sich mit eigener E-Mail und eigenem Passwort am selben Konto an (Einladung per Code). Konten sind in der Datenbank per Row-Level-Security getrennt
 - Die App speichert alles in Room und gleicht im Hintergrund ab (neuester Stand gewinnt, Löschungen als Tombstone)
-- Server-Adresse: Vorgabe beim Bauen mit `-PMHD_API_URL=https://…` (sonst Heimnetz `http://192.168.178.214:8080`), in der App unter Einstellungen → Konto → „Server …“ änderbar
+- Server-Adresse: Vorgabe beim Bauen mit `-PMHD_API_URL=https://…` (sonst `https://mhd-api.paeffgen.workers.dev`), in der App unter Einstellungen → Konto → „Server …“ änderbar
 - Klartext-HTTP ist nur für die Heimnetz-Adresse erlaubt (`res/xml/network_security_config.xml`); sobald die API per HTTPS öffentlich ist, die Ausnahme entfernen
 
 ## Danke

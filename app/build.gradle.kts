@@ -30,7 +30,7 @@ android {
         versionName = appVersion
         buildConfigField("String", "GITHUB_REPO", "\"$githubRepo\"")
         // Vorgabe für die eigene MHD-API (in der App unter Einstellungen → Konto → Server änderbar).
-        val apiUrl = providers.gradleProperty("MHD_API_URL").orElse("http://192.168.178.214:8080").get()
+        val apiUrl = providers.gradleProperty("MHD_API_URL").orElse("https://mhd-api.paeffgen.workers.dev").get()
         buildConfigField("String", "API_URL", "\"$apiUrl\"")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

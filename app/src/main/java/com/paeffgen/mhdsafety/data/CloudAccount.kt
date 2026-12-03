@@ -49,8 +49,16 @@ class CloudAccount(private val store: AuthStore, private val api: ApiClient) {
     /** @return Text für die Oberfläche */
     suspend fun requestPasswordReset(email: String): String = try {
         val r = api.call("POST", "/auth/password-reset/request", JSONObject().put("email", email.trim()))
-        if (r.ok) "Anfrage gespeichert. Der Mailversand ist noch nicht eingerichtet – bitte beim Betreiber melden."
+        if (r.ok) "Wenn es das Konto gibt, kommt gleich eine Mail mit einem Code. Den unten einfügen."
         else r.message()
+    } catch (e: IOException) {
+        offline(e)
+    }
+
+    /** @return Text für die Oberfläche */
+    suspend fun confirmPasswordReset(code: String, password: String): String = try {
+        val r = api.call("POST", "/auth/password-reset/confirm", JSONObject().put("code", code.trim()).put("password", password))
+        if (r.ok) "Passwort geändert. Jetzt damit anmelden." else r.message()
     } catch (e: IOException) {
         offline(e)
     }

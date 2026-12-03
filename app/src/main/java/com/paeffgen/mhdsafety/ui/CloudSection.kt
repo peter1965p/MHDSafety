@@ -58,6 +58,7 @@ private fun SignInForm(viewModel: FoodViewModel, busy: Boolean) {
     var password by rememberSaveable { mutableStateOf("") }
     var code by rememberSaveable { mutableStateOf("") }
     var showServer by rememberSaveable { mutableStateOf(false) }
+    var reset by rememberSaveable { mutableStateOf(false) }
 
     Text(
         "Mit einem Konto ist der Bestand gesichert und lässt sich mit anderen teilen – " +
@@ -108,10 +109,21 @@ private fun SignInForm(viewModel: FoodViewModel, busy: Boolean) {
             )
         }
         if (mode == SignInMode.LOGIN) {
-            TextButton(onClick = { viewModel.requestPasswordReset(email) }, enabled = email.isNotBlank()) {
+            TextButton(onClick = { viewModel.requestPasswordReset(email); reset = true }, enabled = email.isNotBlank()) {
                 Text("Passwort vergessen")
             }
         }
+    }
+    if (mode == SignInMode.LOGIN && reset) {
+        var resetCode by rememberSaveable { mutableStateOf("") }
+        OutlinedTextField(
+            value = resetCode, onValueChange = { resetCode = it.trim() }, label = { Text("Code aus der Mail") },
+            singleLine = true, modifier = Modifier.fillMaxWidth(),
+        )
+        OutlinedButton(
+            onClick = { viewModel.confirmPasswordReset(resetCode, password) },
+            enabled = resetCode.isNotBlank() && password.length >= 10,
+        ) { Text("Passwort oben als neues speichern") }
     }
     TextButton(onClick = { showServer = !showServer }) { Text(if (showServer) "Server ausblenden" else "Server …") }
     if (showServer) ServerField(viewModel)
@@ -175,7 +187,7 @@ private fun AccountPanel(viewModel: FoodViewModel, email: String) {
             title = { Text("Einladung für ${inv.email}") },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("Diesen Code an die Person weitergeben. Sie wählt in der App „Einladung“, gibt ihre E-Mail, den Code und ein eigenes Passwort ein. Der Code gilt 7 Tage.")
+                    Text("Die Person bekommt den Code per Mail. Kommt nichts an, gib ihn selbst weiter. Sie wählt in der App „Einladung“, gibt ihre E-Mail, den Code und ein eigenes Passwort ein. Der Code gilt 7 Tage.")
                     Text(inv.code, style = MaterialTheme.typography.headlineMedium.copy(fontFamily = FontFamily.Monospace))
                 }
             },

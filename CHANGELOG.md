@@ -2,6 +2,13 @@
 
 Alle Versionen von MHD Safety. Der Abschnitt einer Version erscheint in der App als „Was ist neu“.
 
+## [2.2.0] - 2026-12-03
+
+- Abgleich jetzt auch unterwegs, verschlüsselt über das Internet
+- Einladungen kommen per E-Mail an
+- „Passwort vergessen“ funktioniert: Code aus der Mail in der App einfügen
+- Neue Konten gibt es nur noch per Einladung
+
 ## [2.1.1] - 2026-11-24
 
 - Repariert: Video-Rezepte zeigen jetzt Bild und Ton direkt in der App (vorher war das Video schwarz, nur der Ton lief)

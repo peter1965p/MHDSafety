@@ -203,6 +203,10 @@ class FoodViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch { _cloudMessage.value = app.account.requestPasswordReset(email) }
     }
 
+    fun confirmPasswordReset(code: String, password: String) {
+        viewModelScope.launch { _cloudMessage.value = app.account.confirmPasswordReset(code, password) }
+    }
+
     fun signOut() {
         viewModelScope.launch {
             app.sync.syncNow()
