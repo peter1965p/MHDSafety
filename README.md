@@ -60,3 +60,7 @@ Geht der Schlüssel verloren, können installierte Apps keine Updates mehr bekom
 
 - Produktdaten: [Open Food Facts](https://world.openfoodfacts.org), Lizenz ODbL
 - Tux: Larry Ewing, erstellt mit The GIMP; Hintergrundbild mit Gemini erstellt
+
+## Lizenz
+
+MIT, siehe `LICENSE`. Eingebundene Bibliotheken stehen unter ihren eigenen Lizenzen.
